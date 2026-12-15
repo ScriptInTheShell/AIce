@@ -1,0 +1,224 @@
+---
+title: "Sample"
+author: 
+  - name: "Dr. Maximilian Hanusch"
+    orcid: 0000-0001-5495-1918
+    affiliations:
+      - name: "Landkreis Prignitz"
+date: 14.12.2026
+lang: de
+format:
+  html:
+    embed-resources: true
+    css: styles.css
+    include-after-body: 
+      text: "<p style='text-align: center; font-size: 0.8em; color: gray;'>© 2026 Dr. Maximilian Hanusch / Landkreis Prignitz. Alle Rechte vorbehalten.</p>"
+    toc: true
+    toc-location: right-body
+    toc-title: Inhaltsverzeichnis
+    toc-depth: 5
+    number-sections: true
+    number-depth: 5
+editor: visual
+---
+
+## Vorbereitung:
+
+Bevor der Code benutzt werden kann, müssen in
+
+```{r}
+print(paste0(getwd(),"/aice/data/Kauffalldaten"))
+```
+
+entsprechende Kauffalldaten abgelegt werden (vgl. "aiceHowTo.pdf"). Befindet man sich in der "AAA"-Umgebung, so kann man in "Meta.R" auch die Zeile
+
+`m_PathKaufDat <- paste0(m_PathRootDat,"/Kauffalldaten")`
+
+durch die dort bereits auskommentiert hinterlegte Zeile
+
+`m_PathKaufDat <- "Q:/ausgabe/abgabedateien"`
+
+ersetzen. Die Kauffalldaten werden dann direkt aus dem AKS-Exportordner genommen.
+
+## Initialisieren:
+
+```{r Initialisieren, include=TRUE}
+# aufräumen:
+  rm(list=ls())
+  gc()
+# AIce einbinden:
+  source("aice/aice.R")
+# AIce-Objekt erstellen; und Daten laden:
+  mein_aice <- aice.rc$new(TRUE)
+```
+
+## Datumsfilter setzen:
+
+```{r Filter setzen, results="hide", message=FALSE, warning=FALSE}
+# Parameter definieren:
+  JAHR     <- 2025
+  datRange <- paste0("01.01.",(JAHR-1),":","31.12.", JAHR)
+#
+# NULL-ASel-Objekt zum filtern erstellen: 
+  dat_fltr_asel <- asel.rc$new() # gleichbed.:  asel.rc$new(NULL), asel.rc$new(NA) 
+#
+# Datumsfilter definieren:
+  dat_fltr_asel$addSepa("DATU", datRange)
+#
+# Filter setzen: 
+# Da keine GRUA im ASel festgelegt ist, wird der Filter für alle GRUAs gesetzt:
+  # Bereits per default ist das Flag "ADD = FALSE" gesetzt ~ es garantiert, 
+  # dass bereits gesetzte Filter ueberschrieben werden ~ also nicht 
+  # nachgefiltert wird. 
+  mein_aice$setFltr(dat_fltr_asel, ADD = FALSE)
+```
+
+## In 'bb' via abgespeichertem Selektionsansatz selektieren:
+
+### Sample-Selektionsansatz laden und anschauen; dann damit selektieren:
+
+```{r, results="hide", message=FALSE, warning=FALSE}
+# ASel erzeugen und Selektionsansatz per Open_Dialog laden:
+  sample_asel <- asel.rc$new("")
+# ASel erzeugen und Selektionsansatz per Hand laden:
+  sample_asel <- asel.rc$new("aice/data/Selektionsansaetze/Testansatz_bb.csv")
+# via Ansatz selektieren:
+  df <- mein_aice$select(sample_asel)
+```
+
+```{r}
+# geladenen Ansatz mal anschauen:
+  sample_asel$prtSela()
+```
+
+### Sample-Selektionsansatz via Open-Dialog auswählen und dann gleich damit selektieren:
+
+```{r, results="hide", message=FALSE, warning=FALSE}
+# selektieren:
+  df <- mein_aice$select()
+```
+
+## Per Hand in der Grundstücksart "bb" selektieren:
+
+### Wo wurde bei der Erfassung "*SW23"* in das falsche WEIA-Feld eingetragen?
+
+```{r}
+# Etwaige Filter entfernen (Datumsfilter):
+  mein_aice$rmvFltr()
+#
+# Neues ASel erstellen und die GRUA "bb" zuweisen:
+  mein_asel <- asel.rc$new("bb")
+# 
+# Kauffälle, die irgendwo in WEIA den Teilstring "SW23" stehen haben:
+  mein_asel$addSepa("WEIA", "*SW23*")
+# Kauffälle, die NICHT in WEIA7 den Teilstring "SW23" stehen haben:
+  mein_asel$addSepa("WEIA7", "<>(*SW23*)")
+#
+# Wie man sieht, wurden 2 Kriterien (Sepas) festgelegt:
+  mein_asel$prtSela()
+#
+# Diese werden nun von AIce via 'UND' verknüpft: 
+  df_SW23_diff <- mein_aice$select(mein_asel)
+# Treffer ausgeben:
+  ndiff <- nrow(df_SW23_diff)
+  if (ndiff == 0) {
+    print("Alles ist gut.")
+  } else {
+    print(paste0("Es wurde ", ndiff, " mal 'SW23' in das falsche WEIA-Feld eingetragen; und zwar in den folgenden Kauffällen:"))
+    print(df_SW23_diff$KFKZ)
+  }
+
+```
+
+## Datenwartung:
+
+### checkData(...) \~ Fehlbelegungen durch falschen Datentyp:
+
+Gibt diejenigen Kauffälle samt Feldern aus, bei denen ein Typecast-NA-Fehler auftritt:
+
+```{r}
+# Daten prüfen:
+  mein_aice$checkData(GRUAS = NA, FLTR = FALSE)
+  #                               ------------  
+  #                               ueberprueft alle geladenen Kauffalldaten, 
+  #                               nicht nur die vorgefilterten
+```
+
+### checkWrongs(...):
+
+Gibt Fehlselektionen mit Selektionsinformationen aus (wo ist was schief gegangen?):
+
+```{r, results="hide", message=FALSE, warning=FALSE}
+# SW23 - Kriterien mit Datumsfilter ("ADD = FALSE"):
+  mein_aice$setFltr(dat_fltr_asel)
+  SW23aselKrit <- asel.rc$new("aice/data/Selektionsansaetze/SW23_notwendig_bb.csv")
+```
+
+```{r}
+# checken
+  mein_aice$checkWrongs(SW23aselKrit)
+```
+
+```{r}
+# Aufräumen ~ Filter entfernen:
+  mein_aice$rmvFltr()
+```
+
+**Alles nochmal "fancier" mit dem Pipe-Operator:**
+
+``` r
+  mein_aice$setFltr(dat_fltr_asel, FRESH = TRUE)
+  #
+  path <- "aice/data/Selektionsansaetze/SW23_notwendig_bb.csv"
+  asel.rc$new(path) |>  mein_aice$checkWrongs()
+  #
+  mein_aice$rmvFltr()
+```
+
+## Beispiel \~ Belegungskriterien KPS_Erf-RL 2026:
+
+<https://bravors.brandenburg.de/sixcms/media.php/66/07_2026_KPSErf-RL_Anlage1_Elem_SW.pdf>
+
+### Wo ist NICHT gleichzeitig: (SW10 !) & ("*SW23"* in WEIA7):
+
+```{r, results="hide", message=FALSE, warning=FALSE}
+## Datumsfilter setzen:
+   mein_aice$setFltr(dat_fltr_asel)
+## ASels erschaffen und definieren:
+   node_asel <- asel.rc$new("bb")
+    jor_asel <- asel.rc$new()     # JOR-ASel braucht keine GRUA
+ # Bei welchen KFs ist "SW23" in WEIA7 eingetragen, aber SW10 ist nicht belegt.:
+   node_asel$addSepa("SW10", "=")
+   node_asel$addSepa("WEIA7", "*SW23*")
+ # Bei welchen KFs ist SW10 belegt, aber "SW23" nicht in WEIA7 eingetragen:
+   jor_asel$addSepa("SW10", "!")
+   jor_asel$addSepa("WEIA7", "<>(*SW23*)")
+```
+
+```{r}
+## beide ASels ODER-verknüpfen:
+   node_asel$jor(jor_asel)
+ # und nun selektieren:
+   output <- mein_aice$select(node_asel) |> mein_aice$pick(vIKs = c("KFKZ","WEIA7","SW10"), grua = "bb", TPCST = FALSE)
+```
+
+**Zunächst obige Kauffälle überprüfen und bereinigen; dann hiermit fortfahren:**
+
+### Bei welchen KFs sind NICHT die Belegungskrit. "KPS_Erf-RL 2026" erfüllt:
+
+```{r, results="hide", message=FALSE, warning=FALSE}
+  SW10_fltr_asel <- asel.rc$new("bb")
+  SW10_fltr_asel$addSepa("SW10", "!")
+  SW10_fltr_asel$addSepa("WEIA7", "*SW23*")
+  mein_aice$setFltr(SW10_fltr_asel)
+  # Datumsfilter nachschieben:
+  mein_aice$setFltr(dat_fltr_asel, ADD = TRUE)
+  #
+  SW23aselKrit <- asel.rc$new("aice/data/Selektionsansaetze/SW23_notwendig_bb.csv")
+  output <- mein_aice$checkWrongs(SW23aselKrit)
+```
+
+```{r}
+nrow(output)
+output
+```

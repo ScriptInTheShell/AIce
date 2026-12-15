@@ -1,0 +1,39 @@
+Wichtigste Aenderungen (Details siehe AIceHowTo.pdf bzw. Code):
+--------------
+v1.1.0-beta: |
+--------------
++ asel.rc$merge() kann man jetzt auch eine Liste von ASel-Objekten und Selektionstabellen uebergeben.
++ Es wurde die JOR-Funktionalitaet (join-or) zu asel.rc hinzugefuegt und es wurden die Methoden 
+      clear(), purge(), merge(), reduce(), clone() 
+  entsprechend angepasst ("AIceHowTo.html" wurde entsprechend ergaenzt): 
+  
+  Kurz gesagt, kann man nun einem ASel mehrere weitere ASels zuordnen (oder-verlinken ~> join-or ~> jor). Beim Selektieren 
+  mit allen aice.rc - Selektionsmethoden wird dann zunächst sowohl mit dem ASel selbst als auch mit seinen "JORs" separat 
+  durchselektiert, und anschließend das Resultat ge-ODER-t zurückgegeben. Dies erlaubt die Vereinigung mehrerer separater 
+  Selektionen (bspw. im Kontext von Datenwartung), ohne dass man das Resultat der separaten Selektionen per Hand mit "rbind" 
+  "zusammentackern" muss. Entsprechend sind ein paar asel.rc-Methoden dazu gekommen 
+      jor(), ujor(), getJorCnt(), getJors(), prtJors(), prtGruaTab(), jorNode()
+  Details finden sich in "AIceHowTo.html".
++ Im Quellcode in "Meta.R" ist nun bereits !auskommentiert! die Zuordnung "m_PathKaufDat <- "Q:/ausgabe/abgabedateien" 
+  hinterlegt. Mit dieser Option werden die Daten direkt aus dem Exportordner der AKS geladen, was in den meisten 
+  Anwendungsfaellen sicherlich am komfortabelsten ist. 
+
+--------------
+v1.0.3-beta: |
+--------------
++ checkData(...) prueft auf Typecastfehler, die u.U. auf moegliche Fehlbelegungen von Feldern hinweisen (die entsprechenden Elemente, Werte und Kauffallnummern werden in der Konsole ausgegeben).
++ Beim Laden der exportierten Kauffalldaten wird nun in jeder Grundstuecksart der jeweils aktuellste (Aenderungsdatum) ausgewaehlt.
+  - Es duerfen sich nun also mehrere Exportdatensaetze im enstprechenden "Datenordner" befinden.
++ Will man einen Selektionsansatz via Open_Dialog laden, so heisst es nun 
+        asel.rc$new("")   anstelle    asel.rc$new()
+  - asel.rc$new() ist nun gleichbedeutend mit asel.rc$new(NULL) bzw. asel.rc$new(NA) (leeres ASel ohnefestgelegte GRUA).
++ Beim Laden von Selektionsansaetzen wird nun die AKS-Doktrin "NICHTS/NA ist kleiner und ungleich jedem Wert" beruecksichtigt.
+  - Will man im R-Skript diesen Style verwenden, so kann man bei asel.rc$addSepa(...) das FLag AKS = TRUE setzen oder den "Wrapper" 
+    asel.rc$aksSepa(...) verwenden.
++ Mit Hilfe des '%'-Zeichens, kann man den Dateinamen von Selektionsansaetzen nun flexibler benennen. 
++ Man kann nun auch Selektionstabellen laden - bspw. eine Liste von KFKZ (vgl. loadSela()).    
++ Die Methode aice.rc$checkWrongs(...) wurde hinzugefuegt.
+  - Sie gibt einen Ueberblick ueber die negativ selektierten Kauffaelle.
++ Die Methode aice.rc$selectSelda(...) wurde hinzugefuegt.
+  - Sie erlaubt es nun direkt aus bereits getaetigten Selektionen nachzuselektiern (aehnlich wie bei Filtern).
++ Zu AIce bzw. ASel wurden Methoden wie reset, reduce, clear, clone, merge ... hinzugefuegt (siehe AIceHowTo.html).
