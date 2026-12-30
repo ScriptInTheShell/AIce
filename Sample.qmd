@@ -5,7 +5,7 @@ author:
     orcid: 0000-0001-5495-1918
     affiliations:
       - name: "Landkreis Prignitz"
-date: 25.12.2026
+date: 30.12.2026
 lang: de
 format:
   html:
@@ -157,7 +157,9 @@ Gibt Fehlselektionen mit Selektionsinformationen aus (wo ist was schief gegangen
 ```{r}
 # checken
   output <- mein_aice$checkWrongs(SW23aselKrit)
-  output[[1]]
+  if (length(output) > 0) {
+    output[[1]]
+  }
 ```
 
 ```{r}
@@ -217,7 +219,9 @@ Gibt Fehlselektionen mit Selektionsinformationen aus (wo ist was schief gegangen
   #
   SW23aselKrit <- asel.rc$new("aice/data/Selektionsansaetze/SW23_notwendig_bb.csv")
   output <- mein_aice$checkWrongs(SW23aselKrit)
-  output <- output[[1]]
+  if (length(output) > 0) {
+    output <- output[[1]]
+  }
 ```
 
 ```{r}
