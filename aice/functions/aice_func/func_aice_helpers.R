@@ -39,7 +39,7 @@ aice_helper_check_Data_FilePath_Write = function(.self, SelPath = "") {
     message("Der uebergebene Pfad verweist auf einen Ordner und nicht auf eine Datei!")
     return(NA_character_)
   } else {
-    message("Speichere Selektionsansatz via uebergebenem Dateifpad.")
+    message("Speichere Selektionsdaten via uebergebenem Dateifpad.")
     return(SelPath)
   }
 }
