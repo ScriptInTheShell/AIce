@@ -20,19 +20,19 @@
 #----------
 # Hier werden die wichtigsten Dateipfade festegelegt:
   # Aktueller Pfad  ->  Projektpfad
-  m_PathProject <- getwd()
+  m_PathProject     <- getwd()
   # Datenverzeichniss:  Hauptverzeichnis, in dem die Daten (KF-Daten und Selektionsansätze) liegen:. 
-  m_PathRootDat <- paste0(m_PathProject,"/aice/data")
+  m_PathRootDat     <- paste0(m_PathProject,"/aice/data")
   # Verzeichnis mit den Kauffalldaten:
-  m_PathKaufDat <- paste0(m_PathRootDat,"/Kauffalldaten") #m_PathKaufDat <- "Q:/ausgabe/abgabedateien"
+  m_PathKaufDat     <- paste0(m_PathRootDat,"/Kauffalldaten") #m_PathKaufDat <- "Q:/ausgabe/abgabedateien"
   # Verzeichnis mit den Selektionsansätzen:
-  m_PathSelektAns <- paste0(m_PathRootDat,"/Selektionsansaetze")
+  m_PathSelektAns   <- paste0(m_PathRootDat,"/Selektionsansaetze")
   # Verzeichnis mit abgespeicherten selektierten Daten:
   m_PathSelektionen <- paste0(m_PathRootDat,"/Selektionen")
   # Verzeichnis mit den Metadaten:
-  m_PathMetaDat <- paste0(m_PathProject,"/aice/meta")
+  m_PathMetaDat     <- paste0(m_PathProject,"/aice/meta")
   # Pfad zum Codeverzeichniss:
-  m_PathAice<-  paste0(m_PathProject,"/aice")
+  m_PathAice        <-  paste0(m_PathProject,"/aice")
 #
 ################################################################################
 #------------------------------------------------------------------------------- 
