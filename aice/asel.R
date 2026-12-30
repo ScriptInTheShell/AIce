@@ -9,7 +9,7 @@
 #-----------------------
 # AKS-SELEKTIONSANSATZ | 
 #----------------------
-# Version:      1.1.1-beta
+# Version:      1.1.1b-beta
 # Author:       Dr. Maximilian Hanusch
 # Maintainer:   Dr. Maximilian Hanusch  ~  "maximilian.hanusch@lkprignitz.de"
 #
