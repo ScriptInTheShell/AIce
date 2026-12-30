@@ -9,7 +9,7 @@
 #----------------
 # AKS-INTERFACE |
 #---------------
-# Version:      1.1.1-beta
+# Version:      1.1.1b-beta
 # Author:       Dr. Maximilian Hanusch
 # Maintainer:   Dr. Maximilian Hanusch  ~  "maximilian.hanusch@lkprignitz.de"
 #
@@ -352,8 +352,8 @@ aice.rc <- setRefClass(
       # Durch Invertieren der Maske und Direktselektion diejenigen Kauffaelle erhalten, die die Selektion NICHT erfuellen:
       df_wrongs <- .self$selectMaskDirect(data = data, mask = !blnSelect, TPCST = FALSE)
       if (nrow(df_wrongs) == 0) {
-        message("Keine Fehlselektionen vorhanden ~ 'NULL' zurueckgegeben!")
-        return(NULL)
+        message("Keine Fehlselektionen vorhanden ~ leere Liste zurueckgegeben!")
+        return(list())
       }
       retList <- .self$checkPar(aselObjPth = aselObj, data = df_wrongs) |> supMsg()
       return(retList)
@@ -395,8 +395,8 @@ aice.rc <- setRefClass(
         }
       }
       if (length(valids) == 0) {
-        message("aice.rc$checkPar: Das asel.rc-Objekt enthielt effektiv keine Parameter ~ 'NULL' zurueckgegeben!")
-        return(NULL) 
+        message("aice.rc$checkPar: Das asel.rc-Objekt enthielt effektiv keine Parameter ~ leere Liste zurueckgegeben!")
+        return(list()) 
       } else {
         return(retList[valids])
       }
@@ -946,7 +946,7 @@ aice.rc <- setRefClass(
         return(FALSE)
       }
       if (!meta_check_grua(GRUA, GSLABS)) {
-        GRUA <- NA_character_
+        GRUA <- "NA"
       }
       #------------
      fPath <- .self$hlpCheckDataFilePathWrite(fPath)
@@ -979,7 +979,7 @@ aice.rc <- setRefClass(
                error = function(e) {
                  message(e)
                })
-      message("Selektionsansatz erfolgreich abgespeichert!")
+      message("Daten erfolgreich abgespeichert!")
     },
   # load from file - Daten:
     lffData = function(fPath = "", ENCOD = STD_FILE_ENCODING, TPCST = FALSE, GRUA = NA_character_) {
