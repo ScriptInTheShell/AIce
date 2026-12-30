@@ -9,7 +9,7 @@
 # -------------------------                          
 # AKS-SELEKTIONSPARAMETER |
 #-------------------------
-# Version:      1.1.1-beta
+# Version:      1.1.1b-beta
 # Author:       Dr. Maximilian Hanusch
 # Maintainer:   Dr. Maximilian Hanusch  ~  "maximilian.hanusch@lkprignitz.de"
 #
@@ -229,8 +229,7 @@ asp.rc <- setRefClass(
                                              "FSTR" = asp_converter_InpStrSubStr(SepaSTR),
                                              "KSTR" = asp_converter_InpStrSubStr(SepaSTR),
                                              "BOOL" = asp_converter_InpStrBln(SepaSTR)
-                                      )
-        )
+                                            ))
       }
       if ((length(.self$KritList.lst) == 0)  &  !.self$MetaKrit.log) {
         warning("asp.rc$convert: NULL-Kriterium in asp.rc$convert aufgetreten ~ Selektionskriterium verworfen!")
