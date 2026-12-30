@@ -2547,7 +2547,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Veröffentlichungsdatum</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">25. Dezember 2026</p>
+      <p class="date">30. Dezember 2026</p>
     </div>
   </div>
   
@@ -2742,7 +2742,7 @@ window.Quarto = {
 </section>
 <section id="sec-einbinden-und-initialisieren" class="level3" data-number="1.2">
 <h3 data-number="1.2" class="anchored" data-anchor-id="sec-einbinden-und-initialisieren"><span class="header-section-number">1.2</span> Einbinden und Initialisieren:</h3>
-<p>Konzeptionell ist es so angedacht, dass der “aice”-Ordner einfach in den entsprechenden aktuellen R-Hauptprojektordner kopiert wird - im Folgenden mit <em>&lt;PathToProject&gt;</em> bezeichnet - in dem die eigenen R-Skripte liegen, die AIce (Eis) benutzen sollen/wollen.</p>
+<p>Konzeptionell ist es so angedacht, dass der “aice”-Ordner einfach in den entsprechenden aktuellen R-Hauptprojektordner kopiert wird - im Folgenden mcit <em>&lt;PathToProject&gt;</em> bezeichnet - in dem die eigenen R-Skripte liegen, die AIce (Eis) benutzen sollen/wollen.</p>
 <p>Im entsprechenden Skript wird die AIce-Funktionalität einfach via</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;&lt;PathToProject&gt;/aice/aice.R&quot;</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>eingebunden (irgendwo am Anfang des Skriptes hinzufügen und ausführen).</p>
@@ -3713,8 +3713,8 @@ window.Quarto = {
 </ul></li>
 <li><p>Ist die JOR-Liste leer, so hat die Liste dann eben nur ein Element/Tabelle mit Namen “node”.</p></li>
 </ul>
-<p>Sind alle Unterasels leer, so gibt <code>checkPar(...)</code> “NULL” zurück, zusammen mit einer entsprechenden Konsolenmeldung:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;aice.rc$checkPar: Das asel.rc-Objekt enthielt effektiv keine Parameter ~ &#39;NULL&#39; zurueckgegeben!&quot;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Sind alle Unterasels leer, so gibt <code>checkPar(...)</code> eine leere Liste zurück, zusammen mit einer entsprechenden Konsolenmeldung:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;aice.rc$checkPar: Das asel.rc-Objekt enthielt effektiv keine Parameter ~ leere Liste zurueckgegeben!&quot;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="sec-checkWrongs" class="level5" data-number="2.5.1.3">
 <h5 data-number="2.5.1.3" class="anchored" data-anchor-id="sec-checkWrongs"><span class="header-section-number">2.5.1.3</span> aice.rc$checkWrongs(aselObjPth = NULL, data = NULL)</h5>
@@ -3726,11 +3726,11 @@ window.Quarto = {
 <p>Der Hintergrund ist, dass ein Kauffall genau dann negativ selektiert wird, wenn er bezüglich jedem Unterasel negativ selektiert wird (wegen der ODER-Verknüpfung). Somit macht es Sinn, für jedes dieser Unterasels eine separate Tabelle zurückzugeben. Hierbei werden aber alle Unterasels ignoriert, die keine Selektionsparameter enthalten (via <code>checkPar(...)</code>) - hat nämlich ein solches <code>leer_asel</code></p>
 <ol type="1">
 <li><p>das Inversionsflag <strong>NICHT</strong> gesetzt (“FALSE”) so gibt es von Anfang an nur Positivselektionen (wegen der ODER-Verknüpfung), womit <code>df_wrongs</code> leer ist und “NULL” zurückgegeben wird - zusammen mit einer entsprechenden Konsolenmeldung:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>Keine Fehlselektionen vorhanden <span class="sc">~</span> <span class="st">&#39;NULL&#39;</span> zurueckgegeben<span class="sc">!</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;Keine Fehlselektionen vorhanden ~ leere Liste zurueckgegeben!&quot;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>das Inversionsflag gesetzt, so liefert es immer “FALSE” und spielt bei der Selektion in dem Sinne keine Rolle - eine entsprechende checkPar()-Tabelle enthielte dann keinerlei hilfreiche Informationen. Insbesondere ist das der Fall, wenn <code>node_asel</code> ein dedizierter Bindeknoten ist.</p></li>
 </ol>
-<p>Sind alle Unterasels von Bauart 2., so gibt <code>checkWrongs(...)</code> “NULL” zurück, zusammen mit der <code>checkPar()</code>-Konsolenmeldung:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;aice.rc$checkPar: Das asel.rc-Objekt enthielt effektiv keine Parameter ~ &#39;NULL&#39; zurueckgegeben!&quot;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Sind alle Unterasels von Bauart 2., so gibt <code>checkWrongs(...)</code> eine leere Liste zurück, zusammen mit der <code>checkPar()</code>-Konsolenmeldung:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;aice.rc$checkPar: Das asel.rc-Objekt enthielt effektiv keine Parameter ~ leere Liste zurueckgegeben!&quot;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 </section>
